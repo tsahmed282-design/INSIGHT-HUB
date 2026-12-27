@@ -34,4 +34,16 @@ async function loadPrayer(){let out=$('#prayerResult');out.innerHTML='<p>লো�
 function findQibla(){let s=$('#qiblaStatus'),deg=$('#qiblaDegree'),hint=$('#qiblaHint');if(!navigator.geolocation){s.textContent='লোকেশন সমর্থিত নয়';return}s.textContent='অবস্থান নেওয়া হচ্ছে...';navigator.geolocation.getCurrentPosition(p=>{let lat=p.coords.latitude*Math.PI/180,lon=p.coords.longitude*Math.PI/180,klat=21.4225*Math.PI/180,klon=39.8262*Math.PI/180,dlon=klon-lon,y=Math.sin(dlon),x=Math.cos(lat)*Math.tan(klat)-Math.sin(lat)*Math.cos(dlon),b=(Math.atan2(y,x)*180/Math.PI+360)%360;deg.textContent=b.toFixed(1)+'°';s.textContent='অবস্থান পাওয়া গেছে';hint.textContent='উত্তর দিক থেকে ঘড়ির কাঁটার দিকে '+b.toFixed(1)+'°। এটি ভৌগোলিক বিয়ারিং; কম্পাসের সঙ্গে মিলিয়ে নিন।'},()=>{s.textContent='লোকেশন অনুমতি প্রয়োজন';hint.textContent='HTTPS-এ খুলে ব্রাউজারের location permission দিন।'},{enableHighAccuracy:true,timeout:12000})}
 function download(s,n){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([s],{type:'application/json'}));a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 $('#themeBtn').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('insightHubV6Theme',document.body.classList.contains('dark')?'dark':'light')};if(localStorage.getItem('insightHubV6Theme')==='dark')document.body.classList.add('dark');document.addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)showPage(b.dataset.page)});$('#todayLabel').textContent=new Date().toLocaleDateString('bn-BD',{dateStyle:'full'});stats();
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', async () => {
+    try {
+      const registration = await navigator.serviceWorker.register('./sw.js', {
+        scope: './'
+      });
+      console.log('Insight Hub SW registered:', registration.scope);
+    } catch (error) {
+      console.error('Insight Hub SW error:', error);
+    }
+  });
+}
