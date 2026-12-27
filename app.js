@@ -1,4 +1,5 @@
-const $=s=>document.querySelector(s), KEY='insightHubV6Data';
+const $ = s => document.querySelector(s);
+const KEY = 'insightHubV6Data';
 const defaults={prayers:{},pages:0,dhikr:0,notes:[],settings:{city:'Sylhet',country:'Bangladesh',method:1}};
 let data;try{data={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{data={...defaults}}
 const modules=[['quran','۞','Al-Quran Pro','আরবি, বাংলা অনুবাদ ও পাঠের অগ্রগতি'],['prayer','☪','Salah Center','নামাজের সময় ও ট্র্যাকার'],['qibla','⌖','কিবলা কম্পাস','অবস্থান থেকে কিবলার দিক'],['hadith','▤','Hadith Library','হাদিসের গ্রন্থ ও সূত্র'],['dua','🤲','Dua & Adhkar','দৈনন্দিন দোয়া ও যিকির'],['tasbih','◉','Digital Tasbih','যিকির কাউন্টার'],['tracker','✓','Amal Tracker','দৈনিক ইবাদতের হিসাব'],['calendar','▦','Hijri Calendar','হিজরি তারিখ'],['library','▣','Islamic Library','ইসলামিক জ্ঞানভান্ডার'],['personal','✧','Personal Life','রুটিন, লক্ষ্য ও জার্নাল'],['studio','✎','Insight Studio','নিজস্ব স্ক্রিপ্ট ও ক্যাপশন'],['calculators','＋','Zakat Calculator','প্রাথমিক যাকাত হিসাব'],['settings','⚙','Settings & Backup','লোকেশন ও ডেটা ব্যাকআপ']];
