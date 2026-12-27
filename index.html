@@ -3,128 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#082b22">
-<meta name="description" content="Insight Hub — Your multilingual Islamic life companion">
-<link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
-<meta name="theme-color" content="#006B46">
+<meta name="theme-color" content="#073d32">
+<meta name="description" content="Insight Hub — Your Complete Islamic Companion">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-<title>Insight Hub</title>
+<title>Insight Hub V6.0</title>
 </head>
 <body>
 <div class="app-shell">
   <header class="topbar">
-    <a class="brand" href="#" aria-label="Insight Hub Home">
-      <span class="brand-mark">IH</span>
-      <span><strong>Insight Hub</strong><small data-i18n="tagline">Islamic Life Companion</small></span>
-    </a>
-    <div class="top-actions">
-      <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">◐</button>
-      <button class="lang-btn" id="langToggle" aria-label="Change language">বাংলা</button>
-    </div>
+    <button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button>
+    <div class="brand"><span class="brand-mark">IH</span><div><b>INSIGHT HUB</b><small>YOUR ISLAMIC COMPANION</small></div></div>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">☾</button>
   </header>
-
-  <main>
-    <section class="hero card">
-      <div class="eyebrow" data-i18n="welcomeLabel">ASSALAMU ALAIKUM</div>
-      <h1 id="welcomeTitle">আসসালামু আলাইকুম</h1>
-      <p class="muted" id="todayDate"></p>
-      <div class="dua-panel">
-        <div class="dua-head"><span data-i18n="dailyDua">আজকের দোয়া</span><button id="nextDua" class="text-btn" data-i18n="anotherDua">আরেকটি দোয়া ↻</button></div>
-        <p class="arabic" id="duaArabic" lang="ar" dir="rtl"></p>
-        <p id="duaMeaning" class="dua-meaning"></p>
-        <small id="duaSource" class="muted"></small>
-      </div>
+  <main id="main">
+    <section class="hero">
+      <div class="hero-top"><span class="eyebrow">ASSALAMU ALAIKUM</span><span class="pill" id="hijriLabel">Islamic Companion</span></div>
+      <h1>আজকের দিনটি হোক<br><em>বরকতময়</em></h1>
+      <p>ইবাদত, জ্ঞান ও সুন্দর জীবনের প্রতিদিনের সঙ্গী।</p>
+      <div class="hero-footer"><span id="todayLabel">আজকের তারিখ</span><span>بِسْمِ اللَّهِ</span></div>
     </section>
 
-    <section class="section-heading">
-      <div><span class="eyebrow" data-i18n="dailyLife">DAILY LIFE</span><h2 data-i18n="dashboard">আজকের ড্যাশবোর্ড</h2></div>
-      <span class="offline-pill"><i></i><span data-i18n="offlineReady">অফলাইন প্রস্তুত</span></span>
-    </section>
-
+    <section class="section-head"><div><span class="eyebrow">YOUR DAY</span><h2>আজকের অবস্থা</h2></div><span class="live-dot">● প্রস্তুত</span></section>
     <section class="stats-grid">
-      <article class="stat card"><span data-i18n="prayersToday">আজকের নামাজ</span><strong id="prayerCount">০/৫</strong><small data-i18n="prayerProgress">নামাজের অগ্রগতি</small></article>
-      <article class="stat card"><span data-i18n="quranToday">কুরআন পৃষ্ঠা</span><strong id="quranCount">০</strong><small data-i18n="pagesRead">আজ পড়া হয়েছে</small></article>
-      <article class="stat card"><span data-i18n="dhikrToday">আজকের যিকির</span><strong id="dhikrCount">০</strong><small data-i18n="dhikrTotal">মোট গণনা</small></article>
+      <article class="stat-card"><span>নামাজ</span><b id="prayerCount">০ / ৫</b><small>আজকের ট্র্যাকার</small></article>
+      <article class="stat-card"><span>কুরআন</span><b id="quranCount">০ পৃষ্ঠা</b><small>আজকের পাঠ</small></article>
+      <article class="stat-card"><span>যিকির</span><b id="dhikrCount">০</b><small>আজকের গণনা</small></article>
     </section>
 
-    <nav class="tabs" aria-label="Main navigation">
-      <button class="tab active" data-tab="worship" data-i18n="worship">ইবাদত</button>
-      <button class="tab" data-tab="quran" data-i18n="quran">কুরআন</button>
-      <button class="tab" data-tab="dhikr" data-i18n="dhikr">যিকির</button>
-      <button class="tab" data-tab="personal" data-i18n="personal">আমার জীবন</button>
-      <button class="tab" data-tab="settings" data-i18n="settings">সেটিংস</button>
-    </nav>
-
-    <section class="tab-panel active" id="panel-worship">
-      <article class="card panel-card">
-        <div class="panel-title"><div><span class="eyebrow" data-i18n="prayerTracker">PRAYER TRACKER</span><h3 data-i18n="fivePrayers">পাঁচ ওয়াক্ত নামাজ</h3></div><span class="round-icon">☾</span></div>
-        <div class="prayer-list" id="prayerList"></div>
-        <div class="progress-track"><span id="prayerProgressBar"></span></div>
-        <p class="muted helper" data-i18n="prayerNote">প্রতিদিনের নামাজের হিসাব এই ডিভাইসেই সংরক্ষিত থাকবে।</p>
-      </article>
-      <article class="card panel-card">
-        <div class="panel-title"><div><span class="eyebrow" data-i18n="weeklyWorship">WEEKLY WORSHIP</span><h3 data-i18n="tahajjud">তাহাজ্জুদ ট্র্যাকার</h3></div><span class="round-icon">✦</span></div>
-        <label class="check-row"><input type="checkbox" id="tahajjudCheck"><span data-i18n="tahajjudDone">আজ তাহাজ্জুদ আদায় করেছি</span></label>
-      </article>
+    <section class="section-head"><div><span class="eyebrow">QUICK ACCESS</span><h2>দ্রুত প্রবেশ</h2></div></section>
+    <section class="quick-grid" id="quickGrid">
+      <button class="quick-card" data-page="quran"><span class="quick-icon">۞</span><b>আল-কুরআন</b><small>পাঠ ও বুকমার্ক</small></button>
+      <button class="quick-card" data-page="prayer"><span class="quick-icon">☪</span><b>নামাজ</b><small>ইবাদত ট্র্যাকার</small></button>
+      <button class="quick-card" data-page="dua"><span class="quick-icon">🤲</span><b>দোয়া ও যিকির</b><small>দৈনন্দিন আমল</small></button>
+      <button class="quick-card" data-page="tasbih"><span class="quick-icon">◉</span><b>তাসবিহ</b><small>ডিজিটাল কাউন্টার</small></button>
     </section>
 
-    <section class="tab-panel" id="panel-quran">
-      <article class="card panel-card">
-        <div class="panel-title"><div><span class="eyebrow">AL-QURAN</span><h3 data-i18n="readingTracker">কুরআন পাঠের হিসাব</h3></div><span class="round-icon">۞</span></div>
-        <p class="muted" data-i18n="quranFoundation">কুরআন পাঠের অগ্রগতি লিখে রাখুন। পূর্ণ কুরআন ও অনুবাদ মডিউল পরবর্তী ধাপে যুক্ত হবে।</p>
-        <label class="field-label" for="quranPages" data-i18n="pagesToday">আজ কত পৃষ্ঠা পড়েছেন?</label>
-        <div class="input-row"><input id="quranPages" type="number" min="0" max="604" inputmode="numeric" placeholder="0"><button id="saveQuran" class="primary-btn" data-i18n="save">সংরক্ষণ</button></div>
-      </article>
+    <section class="quote-card">
+      <span class="eyebrow">DAILY REFLECTION</span>
+      <p id="dailyQuote">নিশ্চয়ই আল্লাহর স্মরণেই অন্তরসমূহ প্রশান্তি লাভ করে।</p>
+      <small>সূরা আর-রা‘দ, ১৩:২৮ — বাংলা অর্থ</small>
     </section>
-
-    <section class="tab-panel" id="panel-dhikr">
-      <article class="card panel-card">
-        <div class="panel-title"><div><span class="eyebrow">DIGITAL TASBIH</span><h3 data-i18n="dhikrCounter">যিকির কাউন্টার</h3></div><span class="round-icon">۝</span></div>
-        <div class="counter-card">
-          <span class="muted" data-i18n="subhanallah">سُبْحَانَ اللَّهِ</span>
-          <strong id="counterValue">০</strong>
-          <div class="counter-actions"><button id="minusDhikr" class="secondary-btn">−</button><button id="plusDhikr" class="primary-btn">+</button><button id="resetDhikr" class="secondary-btn" data-i18n="reset">রিসেট</button></div>
-        </div>
-        <p class="muted helper" data-i18n="localOnly">কাউন্ট আপনার ডিভাইসে সংরক্ষিত হবে।</p>
-      </article>
-    </section>
-
-    <section class="tab-panel" id="panel-personal">
-      <article class="card panel-card">
-        <div class="panel-title"><div><span class="eyebrow">PERSONAL SPACE</span><h3 data-i18n="myGoal">আমার আজকের লক্ষ্য</h3></div><span class="round-icon">◎</span></div>
-        <textarea id="goalInput" rows="3" data-placeholder="goalPlaceholder" placeholder="আজকের লক্ষ্য লিখুন..."></textarea>
-        <button id="saveGoal" class="primary-btn full" data-i18n="save">সংরক্ষণ</button>
-      </article>
-      <article class="card panel-card">
-        <div class="panel-title"><div><span class="eyebrow">JOURNAL</span><h3 data-i18n="journal">ব্যক্তিগত ডায়েরি</h3></div><span class="round-icon">✎</span></div>
-        <textarea id="journalInput" rows="4" data-placeholder="journalPlaceholder" placeholder="আপনার ভাবনা লিখুন..."></textarea>
-        <button id="saveJournal" class="primary-btn full" data-i18n="save">সংরক্ষণ</button>
-      </article>
-    </section>
-
-    <section class="tab-panel" id="panel-settings">
-      <article class="card panel-card">
-        <span class="eyebrow">PREFERENCES</span><h3 data-i18n="appSettings">অ্যাপ সেটিংস</h3>
-        <label class="field-label" for="languageSelect" data-i18n="language">ভাষা</label>
-        <select id="languageSelect"><option value="bn">বাংলা</option><option value="ar">العربية</option><option value="en">English</option></select>
-        <label class="field-label" for="themeSelect" data-i18n="appearance">থিম</label>
-        <select id="themeSelect"><option value="dark" data-i18n="dark">ডার্ক</option><option value="light" data-i18n="light">লাইট</option><option value="system" data-i18n="system">ডিভাইস অনুযায়ী</option></select>
-      </article>
-      <article class="card panel-card">
-        <span class="eyebrow">YOUR DATA</span><h3 data-i18n="backupRestore">ব্যাকআপ ও রিস্টোর</h3>
-        <p class="muted" data-i18n="backupNote">আপনার ব্যক্তিগত তথ্য এই ব্রাউজারে থাকে। নিয়মিত ব্যাকআপ রাখুন।</p>
-        <div class="button-stack"><button id="backupBtn" class="primary-btn" data-i18n="downloadBackup">ব্যাকআপ ডাউনলোড</button><label class="upload-btn"><span data-i18n="restoreBackup">ব্যাকআপ রিস্টোর</span><input id="restoreInput" type="file" accept="application/json"></label></div>
-      </article>
-      <article class="card panel-card about-card">
-        <h3>Insight Hub</h3><p class="muted">Islamic Life Companion · V5.0 Foundation</p>
-        <p class="muted tiny" data-i18n="offlineInfo">অফলাইন মোডে সংরক্ষিত ফিচারগুলো কাজ করবে। অনলাইন কনটেন্ট ও সিঙ্ক পরবর্তী সংস্করণে যুক্ত হবে।</p>
-      </article>
-    </section>
+    <section class="section-head"><div><span class="eyebrow">EXPLORE</span><h2>আপনার ইসলামিক জীবন</h2></div></section>
+    <section class="feature-list" id="featureList"></section>
   </main>
-  <footer>Insight Hub <span>•</span> Grow in Knowledge, Live with Purpose.</footer>
-  <div id="toast" role="status" aria-live="polite"></div>
+  <nav class="bottom-nav" id="bottomNav">
+    <button class="nav-item active" data-page="home"><span>⌂</span><small>হোম</small></button>
+    <button class="nav-item" data-page="quran"><span>۞</span><small>কুরআন</small></button>
+    <button class="nav-item" data-page="prayer"><span>☪</span><small>নামাজ</small></button>
+    <button class="nav-item" data-page="library"><span>▤</span><small>লাইব্রেরি</small></button>
+    <button class="nav-item" data-page="more"><span>⋯</span><small>আরও</small></button>
+  </nav>
 </div>
+<div class="toast" id="toast" role="status"></div>
 <script src="app.js"></script>
 </body>
 </html>

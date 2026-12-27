@@ -1,26 +1,11 @@
 {
-  "id": "/INSIGHT-HUB/",
-  "name": "Insight Hub — Islamic Life Companion",
+  "name": "Insight Hub",
   "short_name": "Insight Hub",
-  "description": "A multilingual Islamic life companion",
-  "lang": "en",
-  "start_url": "/INSIGHT-HUB/",
-  "scope": "/INSIGHT-HUB/",
+  "description": "Your Complete Islamic Companion",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#061b16",
-  "theme_color": "#082b22",
-  "icons": [
-    {
-      "src": "icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
-  ]
+  "background_color": "#f4f7f3",
+  "theme_color": "#073d32",
+  "icons": [{"src":"icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }
