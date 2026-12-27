@@ -1,72 +1,48 @@
 const $=id=>document.getElementById(id);
-const todayKey=()=>new Date().toISOString().slice(0,10);
-const blank=()=>({days:{},tasks:[],goals:[],study:[],hifz:[],contents:[],journal:{},notes:{},tahajjud:{},sleep:{}});
-let db;try{db=JSON.parse(localStorage.getItem('insightHubV4')||'null')||blank()}catch{db=blank()}
-function save(){localStorage.setItem('insightHubV4',JSON.stringify(db));render()}
-function day(){return db.days[todayKey()]||(db.days[todayKey()]={prayers:{},quran:0,juz:0,dhikr:{salawat:0,istighfar:0,subhan:0},sunnah:{}})}
-const prayers=['ফজর','যোহর','আসর','মাগরিব','ইশা'];
-const sunnahs=['সকাল-সন্ধ্যার যিকির','কুরআন তিলাওয়াত','মা-বাবার খোঁজ নেওয়া','সদাচরণ','ঘুমের আগে দোয়া'];
+const STORE='insightHubData', PREF='insightHubPrefs';
+const today=()=>new Date().toLocaleDateString('en-CA');
+const load=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
+let data=load(STORE,{}), prefs=load(PREF,{lang:'bn',theme:'dark'}), duaIndex=Math.floor(Math.random()*4);
+const prayers={
+ bn:['ফজর','যোহর','আসর','মাগরিব','ইশা'],
+ en:['Fajr','Dhuhr','Asr','Maghrib','Isha'],
+ ar:['الفجر','الظهر','العصر','المغرب','العشاء']
+};
 const duas=[
-['رَبِّ زِدْنِي عِلْمًا','হে আমার রব! আমার জ্ঞান বৃদ্ধি করুন।','সূরা ত্ব-হা ২০:১১৪'],
-['رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ','হে আমাদের রব! আমাদের দুনিয়ায় কল্যাণ দিন, আখিরাতেও কল্যাণ দিন এবং আগুনের শাস্তি থেকে রক্ষা করুন।','সূরা আল-বাকারা ২:২০১'],
-['اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ','হে আল্লাহ! আপনার যিকির, আপনার শুকরিয়া এবং সুন্দরভাবে আপনার ইবাদত করতে আমাকে সাহায্য করুন।','সুনান আবু দাউদ ১৫২২'],
-['اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى','হে আল্লাহ! আমি আপনার কাছে হিদায়াত, তাকওয়া, পবিত্রতা ও অভাবমুক্তি চাই।','সহিহ মুসলিম ২৭২১'],
-['رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً إِنَّكَ أَنْتَ الْوَهَّابُ','হে আমাদের রব! হিদায়াত দেওয়ার পর আমাদের অন্তরকে বক্র করবেন না এবং আপনার পক্ষ থেকে আমাদের রহমত দান করুন। নিশ্চয়ই আপনি মহাদাতা।','সূরা আলে ইমরান ৩:৮'],
-['لَا إِلَٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ','আপনি ছাড়া কোনো উপাস্য নেই। আপনি পবিত্র। নিশ্চয়ই আমি জালিমদের অন্তর্ভুক্ত ছিলাম।','সূরা আল-আম্বিয়া ২১:৮৭'],
-['رَبِّ إِنِّي لِمَا أَنْزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ','হে আমার রব! আপনি আমার প্রতি যে কল্যাণই নাজিল করবেন, আমি তার মুখাপেক্ষী।','সূরা আল-কাসাস ২৮:২৪'],
-['اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ','হে আল্লাহ! আমি আপনার কাছে দুনিয়া ও আখিরাতে ক্ষমা ও নিরাপত্তা/সুস্থতা চাই।','সুনান আবু দাউদ ৫০৭৪'],
-['اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ','হে আল্লাহ! আমি দুশ্চিন্তা ও বিষণ্নতা থেকে আপনার আশ্রয় চাই।','সহিহ বুখারি ৬৩৬৯'],
-['رَبَّنَا اغْفِرْ لَنَا ذُنُوبَنَا وَإِسْرَافَنَا فِي أَمْرِنَا وَثَبِّتْ أَقْدَامَنَا','হে আমাদের রব! আমাদের গুনাহ ও কাজে সীমালঙ্ঘন ক্ষমা করুন এবং আমাদের পা দৃঢ় রাখুন।','সূরা আলে ইমরান ৩:১৪৭'],
-['اللَّهُمَّ اهْدِنِي وَسَدِّدْنِي','হে আল্লাহ! আমাকে সঠিক পথ দেখান এবং আমাকে সঠিক ও দৃঢ় রাখুন।','সহিহ মুসলিম ২৭২৫'],
-['رَبِّ اغْفِرْ وَارْحَمْ وَأَنْتَ خَيْرُ الرَّاحِمِينَ','হে আমার রব! ক্ষমা করুন ও দয়া করুন। আপনিই সর্বশ্রেষ্ঠ দয়ালু।','সূরা আল-মু’মিনুন ২৩:১১৮']
+ {a:'رَبِّ زِدْنِي عِلْمًا',bn:'হে আমার রব! আমার জ্ঞান বৃদ্ধি করে দিন।',en:'My Lord, increase me in knowledge.',ar:'رَبِّ زِدْنِي عِلْمًا',s:'সূরা ত্ব-হা ২০:১১৪ · Qur’an 20:114'},
+ {a:'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',bn:'হে আমাদের রব! আমাদের দুনিয়া ও আখিরাতে কল্যাণ দিন এবং আগুনের শাস্তি থেকে রক্ষা করুন।',en:'Our Lord, give us good in this world and the Hereafter, and protect us from the punishment of the Fire.',ar:'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',s:'সূরা আল-বাকারা ২:২০১ · Qur’an 2:201'},
+ {a:'اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ',bn:'হে আল্লাহ! আপনার যিকির, শুকরিয়া ও সুন্দরভাবে ইবাদত করতে আমাকে সাহায্য করুন।',en:'O Allah, help me remember You, thank You, and worship You well.',ar:'اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ',s:'সুনান আবু দাউদ ১৫২২ · Sunan Abi Dawud 1522'},
+ {a:'اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي',bn:'হে আল্লাহ! আমাকে ক্ষমা করুন এবং আমার প্রতি দয়া করুন।',en:'O Allah, forgive me and have mercy upon me.',ar:'اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي',s:'সহিহ মুসলিমে বর্ণিত দোয়ার অংশ · Sahih Muslim'}
 ];
-let lastDuaIndex=Number(localStorage.getItem('insightHubLastDua')??'-1');
-let duaIndex=Math.floor(Math.random()*duas.length);
-if(duas.length>1 && duaIndex===lastDuaIndex) duaIndex=(duaIndex+1)%duas.length;
-localStorage.setItem('insightHubLastDua',String(duaIndex));
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){
- let d=day(),pc=prayers.filter(p=>d.prayers[p]).length;
- $('prayerStat').textContent=pc+'/5';$('homePrayer').textContent=pc+'/5';$('prayerBar').style.width=pc*20+'%';
- $('quranStat').textContent=d.quran;$('homeQuran').textContent=d.quran+' পৃষ্ঠা';$('quranBar').style.width=Math.min(100,d.quran/Math.max(1,Number($('qGoal').value||604))*100)+'%';
- let mins=db.study.filter(x=>x.date===todayKey()).reduce((a,x)=>a+x.minutes,0);
- $('studyStat').textContent=mins;$('homeStudy').textContent=mins+' মিনিট';$('studyBar').style.width=Math.min(100,mins/180*100)+'%';
- $('prayers').innerHTML=prayers.map(p=>`<label><input type="checkbox" data-prayer="${p}" ${d.prayers[p]?'checked':''}> ${p}</label>`).join('');
- $('sunnah').innerHTML=sunnahs.map(p=>`<label><input type="checkbox" data-sunnah="${p}" ${d.sunnah[p]?'checked':''}> ${p}</label>`).join('');
- $('salawatCount').textContent=d.dhikr.salawat;$('istighfarCount').textContent=d.dhikr.istighfar;$('subhanCount').textContent=d.dhikr.subhan;
- $('quranTotal').textContent='আজকের পৃষ্ঠা: '+d.quran+' · মোট লক্ষ্য: '+($('qGoal').value||604);
- $('studyTotal').textContent=mins+' মিনিট';$('studyList').innerHTML=db.study.filter(x=>x.date===todayKey()).map(x=>`<li>${esc(x.subject)} — ${x.minutes} মিনিট</li>`).join('')||'<li>আজকের পড়াশোনা যোগ করা হয়নি।</li>';
- $('taskList').innerHTML=db.tasks.map((x,i)=>`<li><label class="check"><input type="checkbox" data-task="${i}" ${x.done?'checked':''}> ${esc(x.text)}</label></li>`).join('');
- $('goalList').innerHTML=db.goals.map((x,i)=>`<li><label class="check"><input type="checkbox" data-goal="${i}" ${x.done?'checked':''}> ${esc(x.text)}</label></li>`).join('');
- $('contentList').innerHTML=db.contents.map(x=>`<li><b>${esc(x.title)}</b><br>${esc(x.headline)}</li>`).join('')||'<li>এখনো কোনো আইডিয়া নেই।</li>';
- $('hifzLog').textContent=db.hifz.slice(-5).map(x=>x.date+': নতুন—'+x.n+'; রিভিশন—'+x.r).join('\n')||'এখনো কোনো রেকর্ড নেই।';
- $('report').innerHTML=`আজকের নামাজ: ${pc}/5<br>আজকের কুরআন: ${d.quran} পৃষ্ঠা<br>আজকের পড়াশোনা: ${mins} মিনিট<br>মোট সংরক্ষিত কাজ: ${db.tasks.length}<br>মোট কনটেন্ট আইডিয়া: ${db.contents.length}`;
- $('tahajjudWeek').textContent='এই সপ্তাহে চিহ্নিত রাত: '+Object.values(db.tahajjud).filter(Boolean).length+'/2';
-}
-$('today').textContent=new Date().toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long'});
-let hr=new Date().getHours();$('greeting').textContent=hr<12?'সুপ্রভাত — আসসালামু আলাইকুম':hr<17?'শুভ অপরাহ্ণ — আসসালামু আলাইকুম':'শুভ সন্ধ্যা — আসসালামু আলাইকুম';$('welcome').textContent=$('greeting').textContent;
-function showDua(){$('duaArabic').textContent=duas[duaIndex][0];$('duaMeaning').textContent=duas[duaIndex][1];$('duaSource').textContent=duas[duaIndex][2]}showDua();
-$('nextDua').onclick=()=>{duaIndex=(duaIndex+1)%duas.length;localStorage.setItem('insightHubLastDua',String(duaIndex));showDua()};
-$('tabs').onclick=e=>{let b=e.target.closest('button[data-tab]');if(!b)return;document.querySelectorAll('.bottom-nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));window.scrollTo({top:0,behavior:'smooth'})};
-document.addEventListener('change',e=>{if(e.target.dataset.prayer){day().prayers[e.target.dataset.prayer]=e.target.checked;save()}if(e.target.dataset.sunnah){day().sunnah[e.target.dataset.sunnah]=e.target.checked;save()}if(e.target.dataset.task!==undefined){db.tasks[+e.target.dataset.task].done=e.target.checked;save()}if(e.target.dataset.goal!==undefined){db.goals[+e.target.dataset.goal].done=e.target.checked;save()}});
-document.querySelectorAll('[data-counter]').forEach(b=>b.onclick=()=>{let k=b.dataset.counter;day().dhikr[k]++;save()});
-$('resetDhikr').onclick=()=>{if(confirm('আজকের যিকির কাউন্টার রিসেট করবে?')){day().dhikr={salawat:0,istighfar:0,subhan:0};save()}};
-$('saveQuran').onclick=()=>{day().quran=Math.max(0,+$('qPages').value||0);day().juz=Math.max(0,+$('qJuz').value||0);save()};
-$('resetTahajjud').onclick=()=>{if(confirm('সাপ্তাহিক তাহাজ্জুদের হিসাব রিসেট করবে?')){db.tahajjud={};save()}};
-$('tahajjud').onchange=e=>{db.tahajjud[todayKey()]=e.target.checked;save()};
-$('addStudy').onclick=()=>{let subject=$('studySubject').value.trim(),minutes=+$('studyMinutes').value;if(!subject||minutes<1)return alert('বিষয় ও সময় লিখো।');db.study.push({subject,minutes,date:todayKey()});$('studySubject').value='';$('studyMinutes').value='';save()};
-$('saveHifz').onclick=()=>{db.hifz.push({date:todayKey(),n:$('hifzNew').value,r:$('hifzRev').value});$('hifzNew').value='';$('hifzRev').value='';save()};
-$('addTask').onclick=()=>{let t=$('taskInput').value.trim();if(t){db.tasks.push({text:t,done:false});$('taskInput').value='';save()}};
-$('addGoal').onclick=()=>{let t=$('goalInput').value.trim();if(t){db.goals.push({text:t,done:false});$('goalInput').value='';save()}};
-$('saveSleep').onclick=()=>{db.sleep[todayKey()]={sleep:$('sleepTime').value,wake:$('wakeTime').value};save();alert('রুটিন সংরক্ষিত হয়েছে।')};
-$('saveJournal').onclick=()=>{db.journal[todayKey()]=$('journal').value;save();alert('জার্নাল সংরক্ষিত হয়েছে।')};
-$('saveQuick').onclick=()=>{db.notes[todayKey()]=$('quickNote').value;save();alert('নোট সংরক্ষিত হয়েছে।')};
-$('saveContent').onclick=()=>{let title=$('contentTitle').value.trim();if(!title)return alert('শিরোনাম লিখো।');db.contents.push({title,headline:$('contentHeadline').value,script:$('contentScript').value});$('contentTitle').value=$('contentHeadline').value=$('contentScript').value='';save()};
-$('exportData').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='insight-hub-backup.json';a.click();URL.revokeObjectURL(u)};
-$('importData').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!x.days)throw Error();db=x;save();alert('Backup Restore সফল হয়েছে।')}catch{alert('এই Backup ফাইলটি পড়া যাচ্ছে না।')}};
-$('clearData').onclick=()=>{if(confirm('সতর্কতা: সব সংরক্ষিত তথ্য মুছে যাবে। আগে Backup নিয়েছ?')){localStorage.removeItem('insightHubV4');db=blank();save()}};
-let deferred;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('installBtn').hidden=false});
-$('installBtn').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}else alert('Chrome-এর মেনু থেকে Install app / Add to Home screen নির্বাচন করো।')};
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(err=>console.log('SW registration failed',err)))}
-render();
+const dict={
+ bn:{tagline:'Islamic Life Companion',welcomeLabel:'আসসালামু আলাইকুম',welcome:'আসসালামু আলাইকুম',dailyDua:'আজকের দোয়া',anotherDua:'আরেকটি দোয়া ↻',dailyLife:'দৈনন্দিন জীবন',dashboard:'আজকের ড্যাশবোর্ড',offlineReady:'অফলাইন প্রস্তুত',prayersToday:'আজকের নামাজ',prayerProgress:'নামাজের অগ্রগতি',quranToday:'কুরআন পৃষ্ঠা',pagesRead:'আজ পড়া হয়েছে',dhikrToday:'আজকের যিকির',dhikrTotal:'মোট গণনা',worship:'ইবাদত',quran:'কুরআন',dhikr:'যিকির',personal:'আমার জীবন',settings:'সেটিংস',prayerTracker:'নামাজ ট্র্যাকার',fivePrayers:'পাঁচ ওয়াক্ত নামাজ',prayerNote:'প্রতিদিনের নামাজের হিসাব এই ডিভাইসেই সংরক্ষিত থাকবে।',weeklyWorship:'সাপ্তাহিক ইবাদত',tahajjud:'তাহাজ্জুদ ট্র্যাকার',tahajjudDone:'আজ তাহাজ্জুদ আদায় করেছি',readingTracker:'কুরআন পাঠের হিসাব',quranFoundation:'কুরআন পাঠের অগ্রগতি লিখে রাখুন। পূর্ণ কুরআন ও অনুবাদ মডিউল পরবর্তী ধাপে যুক্ত হবে।',pagesToday:'আজ কত পৃষ্ঠা পড়েছেন?',save:'সংরক্ষণ',dhikrCounter:'যিকির কাউন্টার',subhanallah:'سُبْحَانَ اللَّهِ',reset:'রিসেট',localOnly:'কাউন্ট আপনার ডিভাইসে সংরক্ষিত হবে।',myGoal:'আমার আজকের লক্ষ্য',journal:'ব্যক্তিগত ডায়েরি',goalPlaceholder:'আজকের লক্ষ্য লিখুন...',journalPlaceholder:'আপনার ভাবনা লিখুন...',appSettings:'অ্যাপ সেটিংস',language:'ভাষা',appearance:'থিম',dark:'ডার্ক',light:'লাইট',system:'ডিভাইস অনুযায়ী',backupRestore:'ব্যাকআপ ও রিস্টোর',backupNote:'আপনার ব্যক্তিগত তথ্য এই ব্রাউজারে থাকে। নিয়মিত ব্যাকআপ রাখুন।',downloadBackup:'ব্যাকআপ ডাউনলোড',restoreBackup:'ব্যাকআপ রিস্টোর',offlineInfo:'অফলাইন মোডে সংরক্ষিত ফিচারগুলো কাজ করবে। অনলাইন কনটেন্ট ও সিঙ্ক পরবর্তী সংস্করণে যুক্ত হবে.',saved:'সংরক্ষণ হয়েছে',restored:'ব্যাকআপ রিস্টোর হয়েছে',badBackup:'সঠিক ব্যাকআপ ফাইল নির্বাচন করুন।'},
+ en:{tagline:'Islamic Life Companion',welcomeLabel:'ASSALAMU ALAIKUM',welcome:'Assalamu Alaikum',dailyDua:'Daily Dua',anotherDua:'Next dua ↻',dailyLife:'DAILY LIFE',dashboard:'Today’s Dashboard',offlineReady:'Offline ready',prayersToday:'Today’s prayers',prayerProgress:'Prayer progress',quranToday:'Qur’an pages',pagesRead:'Read today',dhikrToday:'Today’s dhikr',dhikrTotal:'Total count',worship:'Worship',quran:'Qur’an',dhikr:'Dhikr',personal:'My Space',settings:'Settings',prayerTracker:'PRAYER TRACKER',fivePrayers:'Five daily prayers',prayerNote:'Your daily prayer record is saved on this device.',weeklyWorship:'WEEKLY WORSHIP',tahajjud:'Tahajjud tracker',tahajjudDone:'I prayed Tahajjud today',readingTracker:'Qur’an reading tracker',quranFoundation:'Record your reading progress. The full Qur’an and translation module will be added in a later phase.',pagesToday:'How many pages did you read today?',save:'Save',dhikrCounter:'Dhikr counter',subhanallah:'سُبْحَانَ اللَّهِ',reset:'Reset',localOnly:'Your count is saved on this device.',myGoal:'My goal for today',journal:'Personal journal',goalPlaceholder:'Write today’s goal...',journalPlaceholder:'Write your thoughts...',appSettings:'App settings',language:'Language',appearance:'Appearance',dark:'Dark',light:'Light',system:'System',backupRestore:'Backup & restore',backupNote:'Your personal data is stored in this browser. Keep regular backups.',downloadBackup:'Download backup',restoreBackup:'Restore backup',offlineInfo:'Saved features work offline. Online content and sync will be added in a later version.',saved:'Saved',restored:'Backup restored',badBackup:'Please choose a valid backup file.'},
+ ar:{tagline:'رفيقك الإسلامي اليومي',welcomeLabel:'السَّلَامُ عَلَيْكُمْ',welcome:'السَّلَامُ عَلَيْكُمْ',dailyDua:'دعاء اليوم',anotherDua:'دعاء آخر ↻',dailyLife:'الحياة اليومية',dashboard:'لوحة اليوم',offlineReady:'يعمل دون إنترنت',prayersToday:'صلوات اليوم',prayerProgress:'تقدم الصلاة',quranToday:'صفحات القرآن',pagesRead:'قُرئت اليوم',dhikrToday:'أذكار اليوم',dhikrTotal:'المجموع',worship:'العبادة',quran:'القرآن',dhikr:'الذكر',personal:'مساحتي',settings:'الإعدادات',prayerTracker:'متابعة الصلاة',fivePrayers:'الصلوات الخمس',prayerNote:'يُحفظ سجل الصلاة على هذا الجهاز.',weeklyWorship:'العبادة الأسبوعية',tahajjud:'متابعة التهجد',tahajjudDone:'صليت التهجد اليوم',readingTracker:'متابعة قراءة القرآن',quranFoundation:'سجّل تقدمك في القراءة. ستضاف وحدة القرآن والترجمة الكاملة في مرحلة لاحقة.',pagesToday:'كم صفحة قرأت اليوم؟',save:'حفظ',dhikrCounter:'عداد الذكر',subhanallah:'سُبْحَانَ اللَّهِ',reset:'إعادة',localOnly:'يُحفظ العد على هذا الجهاز.',myGoal:'هدفي اليوم',journal:'مذكرتي',goalPlaceholder:'اكتب هدف اليوم...',journalPlaceholder:'اكتب خواطرك...',appSettings:'إعدادات التطبيق',language:'اللغة',appearance:'المظهر',dark:'داكن',light:'فاتح',system:'حسب الجهاز',backupRestore:'النسخ الاحتياطي والاستعادة',backupNote:'تُحفظ بياناتك في هذا المتصفح. احتفظ بنسخ احتياطية بانتظام.',downloadBackup:'تنزيل نسخة احتياطية',restoreBackup:'استعادة نسخة',offlineInfo:'تعمل الميزات المحفوظة دون إنترنت. ستضاف المحتويات والمزامنة عبر الإنترنت لاحقاً.',saved:'تم الحفظ',restored:'تمت استعادة النسخة',badBackup:'يرجى اختيار ملف نسخة احتياطية صحيح.'}
+};
+function day(){return data[today()]||(data[today()]={prayers:{},quran:0,dhikr:0,tahajjud:false,goal:'',journal:''})}
+function save(){localStorage.setItem(STORE,JSON.stringify(data))}
+function t(k){return (dict[prefs.lang]||dict.bn)[k]||dict.bn[k]||k}
+function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800)}
+function showDua(){const d=duas[duaIndex];$('duaArabic').textContent=d.a;$('duaMeaning').textContent=prefs.lang==='ar'?d.ar:prefs.lang==='en'?d.en:d.bn;$('duaSource').textContent=d.s}
+function renderPrayers(){const d=day(),names=prayers[prefs.lang];$('prayerList').innerHTML=names.map((n,i)=>`<label class="prayer-item"><input type="checkbox" data-prayer="${i}" ${d.prayers[i]?'checked':''}><span>${n}</span></label>`).join('');document.querySelectorAll('[data-prayer]').forEach(x=>x.addEventListener('change',()=>{d.prayers[x.dataset.prayer]=x.checked;save();updateStats()}))}
+function updateStats(){const d=day(),n=Object.values(d.prayers).filter(Boolean).length;$('prayerCount').textContent=prefs.lang==='bn'?`${bnNum(n)}/৫`:prefs.lang==='ar'?`${arNum(n)}/٥`:`${n}/5`;$('quranCount').textContent=fmt(d.quran||0);$('dhikrCount').textContent=fmt(d.dhikr||0);$('counterValue').textContent=fmt(d.dhikr||0);$('prayerProgressBar').style.width=(n/5*100)+'%';$('quranPages').value=d.quran||'';$('tahajjudCheck').checked=!!d.tahajjud;$('goalInput').value=d.goal||'';$('journalInput').value=d.journal||''}
+function bnNum(v){return String(v).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d])}function arNum(v){return String(v).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])}function fmt(v){return prefs.lang==='bn'?bnNum(v):prefs.lang==='ar'?arNum(v):String(v)}
+function applyPrefs(){document.documentElement.lang=prefs.lang;document.documentElement.dir=prefs.lang==='ar'?'rtl':'ltr';document.body.classList.toggle('light',prefs.theme==='light'||(prefs.theme==='system'&&matchMedia('(prefers-color-scheme: light)').matches));document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(t(k))el.textContent=t(k)});document.querySelectorAll('[data-placeholder]').forEach(el=>el.placeholder=t(el.dataset.placeholder));$('languageSelect').value=prefs.lang;$('themeSelect').value=prefs.theme;$('langToggle').textContent=prefs.lang==='bn'?'বাংলা':prefs.lang==='ar'?'العربية':'English';$('todayDate').textContent=new Intl.DateTimeFormat(prefs.lang==='bn'?'bn-BD':prefs.lang==='ar'?'ar':'en-GB',{dateStyle:'full'}).format(new Date());showDua();renderPrayers();updateStats()}
+function setTab(name){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+name))}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
+$('nextDua').onclick=()=>{duaIndex=(duaIndex+1)%duas.length;showDua()};
+$('saveQuran').onclick=()=>{day().quran=Math.max(0,Math.min(604,Number($('quranPages').value)||0));save();updateStats();toast(t('saved'))};
+$('tahajjudCheck').onchange=e=>{day().tahajjud=e.target.checked;save();toast(t('saved'))};
+$('plusDhikr').onclick=()=>{day().dhikr=(day().dhikr||0)+1;save();updateStats()};
+$('minusDhikr').onclick=()=>{day().dhikr=Math.max(0,(day().dhikr||0)-1);save();updateStats()};
+$('resetDhikr').onclick=()=>{day().dhikr=0;save();updateStats()};
+$('saveGoal').onclick=()=>{day().goal=$('goalInput').value;save();toast(t('saved'))};
+$('saveJournal').onclick=()=>{day().journal=$('journalInput').value;save();toast(t('saved'))};
+$('languageSelect').onchange=e=>{prefs.lang=e.target.value;localStorage.setItem(PREF,JSON.stringify(prefs));applyPrefs()};
+$('langToggle').onclick=()=>{const order=['bn','ar','en'];prefs.lang=order[(order.indexOf(prefs.lang)+1)%3];localStorage.setItem(PREF,JSON.stringify(prefs));applyPrefs()};
+$('themeSelect').onchange=e=>{prefs.theme=e.target.value;localStorage.setItem(PREF,JSON.stringify(prefs));applyPrefs()};
+$('themeToggle').onclick=()=>{prefs.theme=document.body.classList.contains('light')?'dark':'light';localStorage.setItem(PREF,JSON.stringify(prefs));applyPrefs()};
+$('backupBtn').onclick=()=>{const payload={format:'InsightHubBackup',version:5,data,prefs};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='insight-hub-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('restoreInput').onchange=async e=>{try{const obj=JSON.parse(await e.target.files[0].text());const incoming=obj.data||obj;if(!incoming||typeof incoming!=='object'||Array.isArray(incoming))throw Error();data=incoming;if(obj.prefs)prefs={...prefs,...obj.prefs};save();localStorage.setItem(PREF,JSON.stringify(prefs));applyPrefs();toast(t('restored'))}catch{toast(t('badBackup'))}e.target.value=''};
+applyPrefs();
+if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
