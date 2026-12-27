@@ -1,46 +1,95 @@
 <!doctype html>
 <html lang="bn">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b241c"><meta name="description" content="Your Personal Islamic Companion — Worship, Learn & Grow Every Day.">
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon-192.png">
-<title>Insight Hub</title><link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071b16">
+<meta name="description" content="Insight Hub — Your Personal Islamic Companion">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>Insight Hub</title>
+<link rel="stylesheet" href="./style.css">
 </head>
 <body>
-<header class="top"><div><div class="eyebrow">YOUR PERSONAL COMPANION</div><h1>🌙 Insight Hub</h1><p id="greeting">আসসালামু আলাইকুম</p></div><span class="version">V4.0</span></header>
+<header class="app-header">
+  <div class="brand-mark">☾</div>
+  <div class="brand-copy"><span>YOUR PERSONAL COMPANION</span><h1>Insight Hub</h1><p id="greeting">আসসালামু আলাইকুম</p></div>
+  <span class="version">V4.1.1</span>
+</header>
 <main>
-<section class="hero card"><div class="eyebrow">TODAY • <span id="today"></span></div><h2 id="welcome">আসসালামু আলাইকুম</h2><p>ইবাদত, জ্ঞান ও সুন্দর অভ্যাসে প্রতিদিন একটু এগিয়ে যাও।</p><div class="stats"><div><b id="prayerStat">0/5</b><small>নামাজ</small></div><div><b id="quranStat">0</b><small>কুরআন পৃষ্ঠা</small></div><div><b id="studyStat">0</b><small>পড়াশোনা মিনিট</small></div></div></section>
-<nav class="tabs" id="tabs"><button class="active" data-tab="home">হোম</button><button data-tab="worship">ইবাদত</button><button data-tab="study">পড়াশোনা</button><button data-tab="growth">নিজেকে গড়ি</button><button data-tab="studio">SI Studio</button><button data-tab="settings">সেটিংস</button></nav>
 <section id="home" class="pane active">
-<div class="sectionhead"><h2>আজকের দোয়া</h2><button id="nextDua" class="small">আরেকটি দোয়া ↻</button></div><article class="card dua"><div id="duaArabic" class="arabic"></div><p id="duaMeaning"></p><small id="duaSource"></small></article>
-<h2>আজকের অগ্রগতি</h2><div class="card"><div class="progressline"><span>নামাজ</span><b id="homePrayer">0/5</b></div><div class="bar"><i id="prayerBar"></i></div><div class="progressline"><span>কুরআন</span><b id="homeQuran">0 পৃষ্ঠা</b></div><div class="bar"><i id="quranBar"></i></div><div class="progressline"><span>পড়াশোনা</span><b id="homeStudy">0 মিনিট</b></div><div class="bar"><i id="studyBar"></i></div></div>
-<h2>দ্রুত নোট</h2><textarea id="quickNote" placeholder="আজকের গুরুত্বপূর্ণ কথা লিখে রাখো..."></textarea><button class="primary" id="saveQuick">নোট সংরক্ষণ</button>
+  <section class="welcome-card">
+    <div class="welcome-top"><span class="eyebrow">TODAY · <span id="today"></span></span><span class="moon">☾</span></div>
+    <h2 id="welcome">আসসালামু আলাইকুম</h2>
+    <p>ইবাদত, জ্ঞান ও সুন্দর অভ্যাসে প্রতিদিন একটু এগিয়ে যাও।</p>
+    <div class="stats">
+      <div><b id="prayerStat">0/5</b><span>নামাজ</span></div>
+      <div><b id="quranStat">0</b><span>কুরআন পৃষ্ঠা</span></div>
+      <div><b id="studyStat">0</b><span>পড়াশোনা মিনিট</span></div>
+    </div>
+  </section>
+  <div class="section-title"><div><span class="eyebrow">DAILY REMINDER</span><h2>আজকের দোয়া</h2></div><button id="nextDua" class="icon-button" aria-label="আরেকটি দোয়া">↻</button></div>
+  <article class="surface dua-card"><div id="duaArabic" class="arabic"></div><p id="duaMeaning"></p><small id="duaSource"></small></article>
+  <div class="section-title"><div><span class="eyebrow">YOUR DAILY JOURNEY</span><h2>আজকের অগ্রগতি</h2></div></div>
+  <section class="surface progress-card">
+    <div class="progress-row"><span>নামাজ</span><b id="homePrayer">0/5</b></div><div class="bar"><i id="prayerBar"></i></div>
+    <div class="progress-row"><span>কুরআন</span><b id="homeQuran">0 পৃষ্ঠা</b></div><div class="bar"><i id="quranBar"></i></div>
+    <div class="progress-row"><span>পড়াশোনা</span><b id="homeStudy">0 মিনিট</b></div><div class="bar"><i id="studyBar"></i></div>
+  </section>
+  <div class="section-title"><div><span class="eyebrow">QUICK NOTE</span><h2>দ্রুত নোট</h2></div></div>
+  <section class="surface"><textarea id="quickNote" placeholder="আজকের গুরুত্বপূর্ণ কথা লিখে রাখো..."></textarea><button class="primary full" id="saveQuick">নোট সংরক্ষণ</button></section>
 </section>
+
 <section id="worship" class="pane">
-<h2>পাঁচ ওয়াক্ত নামাজ</h2><div class="card checks" id="prayers"></div>
-<h2>কুরআন তিলাওয়াত</h2><div class="card grid2"><label>আজকের পৃষ্ঠা<input id="qPages" type="number" min="0" placeholder="যেমন ৫"></label><label>পারা<input id="qJuz" type="number" min="0" max="30" placeholder="যেমন ১"></label><label>মোট খতম লক্ষ্য<input id="qGoal" type="number" min="1" value="604"></label><button class="primary" id="saveQuran">সংরক্ষণ</button></div><p id="quranTotal" class="muted"></p>
-<h2>তাহাজ্জুদ</h2><div class="card"><label class="check"><input type="checkbox" id="tahajjud"> এই সপ্তাহে তাহাজ্জুদ আদায় করেছি</label><p class="muted">সাপ্তাহিক লক্ষ্য: ২ রাত। প্রতিটি রাত আলাদাভাবে টিক দাও।</p><div id="tahajjudWeek"></div><button id="resetTahajjud" class="small">নতুন সপ্তাহের হিসাব</button></div>
-<h2>যিকির কাউন্টার</h2><div class="card zikr"><div><b>দরুদ শরিফ</b><strong id="salawatCount">0</strong><button data-counter="salawat" class="primary">+১</button></div><div><b>ইস্তিগফার</b><strong id="istighfarCount">0</strong><button data-counter="istighfar" class="primary">+১</button></div><div><b>সুবহানাল্লাহ</b><strong id="subhanCount">0</strong><button data-counter="subhan" class="primary">+১</button></div><button id="resetDhikr" class="small">আজকের কাউন্টার রিসেট</button></div>
-<h2>সুন্নাহ ও আমল</h2><div class="card checks" id="sunnah"></div>
+  <div class="page-heading"><span class="eyebrow">WORSHIP & ROUTINE</span><h2>ইবাদত</h2><p>প্রতিদিনের আমল নিজের সুবিধামতো ট্র্যাক করো।</p></div>
+  <h3>পাঁচ ওয়াক্ত নামাজ</h3><section class="surface checks" id="prayers"></section>
+  <h3>কুরআন তিলাওয়াত</h3><section class="surface grid2"><label>আজকের পৃষ্ঠা<input id="qPages" type="number" min="0" placeholder="যেমন ৫"></label><label>পারা<input id="qJuz" type="number" min="0" max="30" placeholder="যেমন ১"></label><label class="span2">মোট খতম লক্ষ্য<input id="qGoal" type="number" min="1" value="604"></label><button class="primary span2" id="saveQuran">সংরক্ষণ</button></section><p id="quranTotal" class="muted"></p>
+  <h3>তাহাজ্জুদ</h3><section class="surface"><label class="check"><input type="checkbox" id="tahajjud"> এই সপ্তাহে তাহাজ্জুদ আদায় করেছি</label><p class="muted">সাপ্তাহিক লক্ষ্য: ২ রাত। প্রতিটি রাত আলাদাভাবে টিক দাও।</p><div id="tahajjudWeek"></div><button id="resetTahajjud" class="ghost">নতুন সপ্তাহের হিসাব</button></section>
+  <h3>যিকির কাউন্টার</h3><section class="surface zikr">
+    <div><span>দরুদ শরিফ</span><strong id="salawatCount">0</strong><button data-counter="salawat" class="counter-btn">+১</button></div>
+    <div><span>ইস্তিগফার</span><strong id="istighfarCount">0</strong><button data-counter="istighfar" class="counter-btn">+১</button></div>
+    <div><span>সুবহানাল্লাহ</span><strong id="subhanCount">0</strong><button data-counter="subhan" class="counter-btn">+১</button></div>
+    <button id="resetDhikr" class="ghost span3">আজকের কাউন্টার রিসেট</button>
+  </section>
+  <h3>সুন্নাহ ও আমল</h3><section class="surface checks" id="sunnah"></section>
 </section>
+
 <section id="study" class="pane">
-<h2>আজকের পড়াশোনা</h2><div class="card grid2"><label>বিষয়<input id="studySubject" placeholder="আরবি / হিফজ / মাদরাসা"></label><label>সময় (মিনিট)<input id="studyMinutes" type="number" min="1" placeholder="৩০"></label><button class="primary" id="addStudy">পড়াশোনা যোগ করো</button></div><div class="card"><h3>আজকের সেশন</h3><ul id="studyList"></ul><p>মোট সময়: <b id="studyTotal">০ মিনিট</b></p></div>
-<h2>হিফজ ও রিভিশন</h2><div class="card grid2"><label>আজকের নতুন আয়াত/লাইন<input id="hifzNew" placeholder="বিবরণ"></label><label>রিভিশন<input id="hifzRev" placeholder="কোন অংশ"></label><button id="saveHifz" class="primary">সংরক্ষণ</button></div><div id="hifzLog" class="card"></div>
-<h2>হোমওয়ার্ক ও কাজ</h2><div class="card"><div class="inline"><input id="taskInput" placeholder="কাজ লিখো"><button id="addTask" class="primary">যোগ</button></div><ul id="taskList"></ul></div>
+  <div class="page-heading"><span class="eyebrow">LEARN & IMPROVE</span><h2>পড়াশোনা</h2><p>শেখার অগ্রগতি ও রিভিশন গুছিয়ে রাখো।</p></div>
+  <h3>আজকের পড়াশোনা</h3><section class="surface grid2"><label>বিষয়<input id="studySubject" placeholder="আরবি / হিফজ / মাদরাসা"></label><label>সময় (মিনিট)<input id="studyMinutes" type="number" min="1" placeholder="৩০"></label><button class="primary span2" id="addStudy">পড়াশোনা যোগ করো</button></section>
+  <section class="surface"><h3>আজকের সেশন</h3><ul id="studyList"></ul><p>মোট সময়: <b id="studyTotal">০ মিনিট</b></p></section>
+  <h3>হিফজ ও রিভিশন</h3><section class="surface grid2"><label>নতুন আয়াত/লাইন<input id="hifzNew" placeholder="বিবরণ"></label><label>রিভিশন<input id="hifzRev" placeholder="কোন অংশ"></label><button id="saveHifz" class="primary span2">সংরক্ষণ</button></section><section id="hifzLog" class="surface"></section>
+  <h3>হোমওয়ার্ক ও কাজ</h3><section class="surface"><div class="inline"><input id="taskInput" placeholder="কাজ লিখো"><button id="addTask" class="primary">যোগ</button></div><ul id="taskList"></ul></section>
 </section>
+
 <section id="growth" class="pane">
-<h2>লক্ষ্য</h2><div class="card"><div class="inline"><input id="goalInput" placeholder="নতুন লক্ষ্য লিখো"><button id="addGoal" class="primary">যোগ</button></div><ul id="goalList"></ul></div>
-<h2>ঘুম ও রুটিন</h2><div class="card grid2"><label>ঘুমানোর সময়<input type="time" id="sleepTime"></label><label>জাগার সময়<input type="time" id="wakeTime"></label><button id="saveSleep" class="primary">সংরক্ষণ</button></div>
-<h2>জার্নাল</h2><div class="card"><textarea id="journal" placeholder="আজকের দিন, শিক্ষা, কৃতজ্ঞতা ও ভাবনা লিখো..."></textarea><button id="saveJournal" class="primary">জার্নাল সংরক্ষণ</button></div>
-<h2>সাপ্তাহিক / মাসিক সারাংশ</h2><div class="card" id="report"></div>
+  <div class="page-heading"><span class="eyebrow">PERSONAL GROWTH</span><h2>নিজেকে গড়ি</h2><p>ছোট ছোট ভালো অভ্যাসে ধারাবাহিক হও।</p></div>
+  <h3>লক্ষ্য</h3><section class="surface"><div class="inline"><input id="goalInput" placeholder="নতুন লক্ষ্য লিখো"><button id="addGoal" class="primary">যোগ</button></div><ul id="goalList"></ul></section>
+  <h3>ঘুম ও রুটিন</h3><section class="surface grid2"><label>ঘুমানোর সময়<input type="time" id="sleepTime"></label><label>জাগার সময়<input type="time" id="wakeTime"></label><button id="saveSleep" class="primary span2">সংরক্ষণ</button></section>
+  <h3>জার্নাল</h3><section class="surface"><textarea id="journal" placeholder="আজকের দিন, শিক্ষা, কৃতজ্ঞতা ও ভাবনা লিখো..."></textarea><button id="saveJournal" class="primary full">জার্নাল সংরক্ষণ</button></section>
+  <h3>সাপ্তাহিক / মাসিক সারাংশ</h3><section class="surface" id="report"></section>
 </section>
+
 <section id="studio" class="pane">
-<h2>Sufiyan Insight Studio</h2><div class="card"><label>কনটেন্টের শিরোনাম<input id="contentTitle" placeholder="ভিডিওর বিষয়"></label><label>হেডলাইন<textarea id="contentHeadline" placeholder="ভিডিওর হেডলাইন"></textarea></label><label>স্ক্রিপ্ট / ক্যাপশন<textarea id="contentScript" placeholder="স্ক্রিপ্ট ও ক্যাপশন"></textarea></label><button id="saveContent" class="primary">কনটেন্ট সংরক্ষণ</button></div><div class="card"><h3>সংরক্ষিত আইডিয়া</h3><ul id="contentList"></ul></div>
+  <div class="page-heading"><span class="eyebrow">CREATE WITH PURPOSE</span><h2>SI Studio</h2><p>Sufiyan Insight-এর কনটেন্ট গুছিয়ে রাখো।</p></div>
+  <section class="surface"><label>কনটেন্টের শিরোনাম<input id="contentTitle" placeholder="ভিডিওর বিষয়"></label><label>হেডলাইন<textarea id="contentHeadline" placeholder="ভিডিওর হেডলাইন"></textarea></label><label>স্ক্রিপ্ট / ক্যাপশন<textarea id="contentScript" placeholder="স্ক্রিপ্ট ও ক্যাপশন"></textarea></label><button id="saveContent" class="primary full">কনটেন্ট সংরক্ষণ</button></section>
+  <section class="surface"><h3>সংরক্ষিত আইডিয়া</h3><ul id="contentList"></ul></section>
 </section>
+
 <section id="settings" class="pane">
-<h2>ডেটা ও অ্যাপ</h2><div class="card"><p><b>Insight Hub V4.0</b> · Grow in Knowledge, Live with Purpose.</p><p class="muted">তোমার তথ্য এই ব্রাউজারের ডিভাইসেই সংরক্ষিত থাকে। নিয়মিত Backup রাখবে।</p><button id="exportData" class="primary">Backup ডাউনলোড</button><label class="filebtn">Backup Restore<input type="file" id="importData" accept="application/json"></label><button id="installBtn" class="secondary" hidden>Install Insight Hub</button><p id="installHelp" class="muted">ইনস্টল অপশন না এলে Chrome মেনু থেকে Add to Home screen চেষ্টা করো।</p><button id="clearData" class="danger">সব ডেটা মুছে ফেলো</button></div>
-<h2>দোয়া ও সূত্র</h2><div class="card muted">দোয়াগুলোর অর্থ ও সূত্র যাচাই করে ব্যবহার করবে। আমলের তালিকা ব্যক্তিগত ট্র্যাকিংয়ের জন্য; এটি কোনো ফতোয়া বা বাধ্যতামূলক বিধান নয়।</div>
+  <div class="page-heading"><span class="eyebrow">APP PREFERENCES</span><h2>সেটিংস</h2><p>তথ্য ব্যাকআপ ও অ্যাপের তথ্য।</p></div>
+  <section class="surface"><h3>ডেটা ও অ্যাপ</h3><p><b>Insight Hub V4.1</b> · Grow in Knowledge, Live with Purpose.</p><p class="muted">তোমার তথ্য এই ব্রাউজারের ডিভাইসেই সংরক্ষিত থাকে। নিয়মিত Backup রাখবে।</p><button id="exportData" class="primary full">Backup ডাউনলোড</button><label class="filebtn">Backup Restore<input type="file" id="importData" accept="application/json"></label><button id="installBtn" class="secondary full" hidden>Install Insight Hub</button><p id="installHelp" class="muted">Chrome-এর মেনুতে Install app / Add to Home screen অপশন দেখো।</p><button id="clearData" class="danger full">সব ডেটা মুছে ফেলো</button></section>
+  <section class="surface"><h3>দোয়া ও সূত্র</h3><p class="muted">দোয়াগুলোর অর্থ ও সূত্র যাচাই করে ব্যবহার করবে। আমলের তালিকা ব্যক্তিগত ট্র্যাকিংয়ের জন্য; এটি কোনো ফতোয়া বা বাধ্যতামূলক বিধান নয়।</p></section>
 </section>
-</main><footer>Insight Hub · V4.0<br><small>Worship • Learn • Grow</small></footer>
-<script src="app.js"></script>
+</main>
+<nav class="bottom-nav" id="tabs" aria-label="প্রধান মেনু">
+  <button class="active" data-tab="home"><span>⌂</span>হোম</button>
+  <button data-tab="worship"><span>☾</span>ইবাদত</button>
+  <button data-tab="study"><span>▤</span>পড়াশোনা</button>
+  <button data-tab="growth"><span>✦</span>নিজেকে গড়ি</button>
+  <button data-tab="studio"><span>◈</span>SI Studio</button>
+  <button data-tab="settings"><span>⚙</span>সেটিংস</button>
+</nav>
+<script src="./app.js"></script>
 </body></html>
