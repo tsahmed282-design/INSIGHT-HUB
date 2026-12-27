@@ -1,28 +1,46 @@
 <!doctype html>
 <html lang="bn">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1713"><meta name="description" content="Your Personal Islamic Companion">
-<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
-<title>Insight Hub</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b241c"><meta name="description" content="Your Personal Islamic Companion — Worship, Learn & Grow Every Day.">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon-192.png">
+<title>Insight Hub</title><link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="brand"><div class="logo">IH</div><div><h1>Insight Hub</h1><small>Your Personal Islamic Companion</small></div></div><button id="installBtn" class="ghost" hidden>Install</button></header>
+<header class="top"><div><div class="eyebrow">YOUR PERSONAL COMPANION</div><h1>🌙 Insight Hub</h1><p id="greeting">আসসালামু আলাইকুম</p></div><span class="version">V4.0</span></header>
 <main>
-<section class="welcome panel"><p class="eyebrow">ASSALAMU ALAIKUM وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</p><h2 id="greeting">আসসালামু আলাইকুম</h2><p id="dateLine" class="muted"></p><div class="duaBox"><span class="eyebrow">আজকের দোয়া</span><h3 id="duaArabic" dir="rtl"></h3><p id="duaMeaning"></p><small id="duaSource" class="muted"></small><button id="nextDua" class="ghost">আরেকটি দোয়া দেখুন ↻</button></div></section>
-<section class="grid">
-<article class="panel"><h3>🕌 পাঁচ ওয়াক্ত নামাজ</h3><div id="prayers" class="checks"></div><p class="muted tiny">আজকের নামাজের অগ্রগতি</p><div class="bar"><i id="prayerBar"></i></div></article>
-<article class="panel"><h3>📖 কুরআন তিলাওয়াত</h3><label>আজ কত পৃষ্ঠা পড়েছ?</label><input id="quranPages" type="number" min="0" max="604" placeholder="যেমন: ৫"><button id="saveQuran">সংরক্ষণ</button><p id="quranStatus" class="muted tiny"></p></article>
-<article class="panel"><h3>📚 মাদরাসা ও পড়াশোনা</h3><label>আজকের পড়ার বিষয়</label><input id="studyTask" placeholder="যেমন: তাফসির / আরবি"><label>সময় (মিনিট)</label><input id="studyMins" type="number" min="0" placeholder="৩০"><button id="saveStudy">সংরক্ষণ</button><p id="studyStatus" class="muted tiny"></p></article>
-<article class="panel"><h3>🌙 তাহাজ্জুদ</h3><p class="muted">লক্ষ্য: শুক্রবার ও সোমবার রাত</p><label class="check"><input type="checkbox" id="tahajjud"> আজ তাহাজ্জুদ আদায় করেছি</label><button id="saveTahajjud">সংরক্ষণ</button></article>
-<article class="panel"><h3>📿 যিকির</h3><label>দরুদ শরিফ</label><input id="salawat" type="number" min="0" placeholder="সংখ্যা"><label>ইস্তিগফার</label><input id="istighfar" type="number" min="0" placeholder="সংখ্যা"><button id="saveDhikr">সংরক্ষণ</button></article>
-<article class="panel"><h3>🎯 আজকের লক্ষ্য</h3><textarea id="goal" rows="3" placeholder="আজকের গুরুত্বপূর্ণ লক্ষ্য লিখো..."></textarea><button id="saveGoal">সংরক্ষণ</button><p id="goalStatus" class="muted tiny"></p></article>
-<article class="panel"><h3>📝 ব্যক্তিগত নোট</h3><textarea id="journal" rows="3" placeholder="আজকের ভাবনা ও আত্মসমালোচনা..."></textarea><button id="saveJournal">সংরক্ষণ</button></article>
-<article class="panel"><h3>🕰️ নামাজের সময়</h3><p class="muted tiny">নিজ এলাকার নির্ভরযোগ্য সময়সূচি দেখে সময়গুলো লিখে রাখো।</p><div class="times" id="times"></div><button id="saveTimes">সময় সংরক্ষণ</button></article>
+<section class="hero card"><div class="eyebrow">TODAY • <span id="today"></span></div><h2 id="welcome">আসসালামু আলাইকুম</h2><p>ইবাদত, জ্ঞান ও সুন্দর অভ্যাসে প্রতিদিন একটু এগিয়ে যাও।</p><div class="stats"><div><b id="prayerStat">0/5</b><small>নামাজ</small></div><div><b id="quranStat">0</b><small>কুরআন পৃষ্ঠা</small></div><div><b id="studyStat">0</b><small>পড়াশোনা মিনিট</small></div></div></section>
+<nav class="tabs" id="tabs"><button class="active" data-tab="home">হোম</button><button data-tab="worship">ইবাদত</button><button data-tab="study">পড়াশোনা</button><button data-tab="growth">নিজেকে গড়ি</button><button data-tab="studio">SI Studio</button><button data-tab="settings">সেটিংস</button></nav>
+<section id="home" class="pane active">
+<div class="sectionhead"><h2>আজকের দোয়া</h2><button id="nextDua" class="small">আরেকটি দোয়া ↻</button></div><article class="card dua"><div id="duaArabic" class="arabic"></div><p id="duaMeaning"></p><small id="duaSource"></small></article>
+<h2>আজকের অগ্রগতি</h2><div class="card"><div class="progressline"><span>নামাজ</span><b id="homePrayer">0/5</b></div><div class="bar"><i id="prayerBar"></i></div><div class="progressline"><span>কুরআন</span><b id="homeQuran">0 পৃষ্ঠা</b></div><div class="bar"><i id="quranBar"></i></div><div class="progressline"><span>পড়াশোনা</span><b id="homeStudy">0 মিনিট</b></div><div class="bar"><i id="studyBar"></i></div></div>
+<h2>দ্রুত নোট</h2><textarea id="quickNote" placeholder="আজকের গুরুত্বপূর্ণ কথা লিখে রাখো..."></textarea><button class="primary" id="saveQuick">নোট সংরক্ষণ</button>
 </section>
-<section class="panel report"><h3>📊 মাসিক রিপোর্ট</h3><p id="reportText" class="muted"></p><button id="reportBtn">রিপোর্ট আপডেট</button></section>
-<section class="panel"><h3>💾 ব্যাকআপ ও রিস্টোর</h3><p class="muted tiny">ব্রাউজারের ডেটা মুছে গেলে তথ্য হারাতে পারো। নিয়মিত ব্যাকআপ রাখো।</p><div class="actions"><button id="backup">Backup Download</button><label class="fileBtn">Restore Backup<input type="file" id="restoreFile" accept="application/json"></label></div></section>
-<footer>Insight Hub · Sufiyan<br><small>ইবাদত ও আত্মউন্নয়নের ব্যক্তিগত সহায়ক</small></footer>
-</main>
+<section id="worship" class="pane">
+<h2>পাঁচ ওয়াক্ত নামাজ</h2><div class="card checks" id="prayers"></div>
+<h2>কুরআন তিলাওয়াত</h2><div class="card grid2"><label>আজকের পৃষ্ঠা<input id="qPages" type="number" min="0" placeholder="যেমন ৫"></label><label>পারা<input id="qJuz" type="number" min="0" max="30" placeholder="যেমন ১"></label><label>মোট খতম লক্ষ্য<input id="qGoal" type="number" min="1" value="604"></label><button class="primary" id="saveQuran">সংরক্ষণ</button></div><p id="quranTotal" class="muted"></p>
+<h2>তাহাজ্জুদ</h2><div class="card"><label class="check"><input type="checkbox" id="tahajjud"> এই সপ্তাহে তাহাজ্জুদ আদায় করেছি</label><p class="muted">সাপ্তাহিক লক্ষ্য: ২ রাত। প্রতিটি রাত আলাদাভাবে টিক দাও।</p><div id="tahajjudWeek"></div><button id="resetTahajjud" class="small">নতুন সপ্তাহের হিসাব</button></div>
+<h2>যিকির কাউন্টার</h2><div class="card zikr"><div><b>দরুদ শরিফ</b><strong id="salawatCount">0</strong><button data-counter="salawat" class="primary">+১</button></div><div><b>ইস্তিগফার</b><strong id="istighfarCount">0</strong><button data-counter="istighfar" class="primary">+১</button></div><div><b>সুবহানাল্লাহ</b><strong id="subhanCount">0</strong><button data-counter="subhan" class="primary">+১</button></div><button id="resetDhikr" class="small">আজকের কাউন্টার রিসেট</button></div>
+<h2>সুন্নাহ ও আমল</h2><div class="card checks" id="sunnah"></div>
+</section>
+<section id="study" class="pane">
+<h2>আজকের পড়াশোনা</h2><div class="card grid2"><label>বিষয়<input id="studySubject" placeholder="আরবি / হিফজ / মাদরাসা"></label><label>সময় (মিনিট)<input id="studyMinutes" type="number" min="1" placeholder="৩০"></label><button class="primary" id="addStudy">পড়াশোনা যোগ করো</button></div><div class="card"><h3>আজকের সেশন</h3><ul id="studyList"></ul><p>মোট সময়: <b id="studyTotal">০ মিনিট</b></p></div>
+<h2>হিফজ ও রিভিশন</h2><div class="card grid2"><label>আজকের নতুন আয়াত/লাইন<input id="hifzNew" placeholder="বিবরণ"></label><label>রিভিশন<input id="hifzRev" placeholder="কোন অংশ"></label><button id="saveHifz" class="primary">সংরক্ষণ</button></div><div id="hifzLog" class="card"></div>
+<h2>হোমওয়ার্ক ও কাজ</h2><div class="card"><div class="inline"><input id="taskInput" placeholder="কাজ লিখো"><button id="addTask" class="primary">যোগ</button></div><ul id="taskList"></ul></div>
+</section>
+<section id="growth" class="pane">
+<h2>লক্ষ্য</h2><div class="card"><div class="inline"><input id="goalInput" placeholder="নতুন লক্ষ্য লিখো"><button id="addGoal" class="primary">যোগ</button></div><ul id="goalList"></ul></div>
+<h2>ঘুম ও রুটিন</h2><div class="card grid2"><label>ঘুমানোর সময়<input type="time" id="sleepTime"></label><label>জাগার সময়<input type="time" id="wakeTime"></label><button id="saveSleep" class="primary">সংরক্ষণ</button></div>
+<h2>জার্নাল</h2><div class="card"><textarea id="journal" placeholder="আজকের দিন, শিক্ষা, কৃতজ্ঞতা ও ভাবনা লিখো..."></textarea><button id="saveJournal" class="primary">জার্নাল সংরক্ষণ</button></div>
+<h2>সাপ্তাহিক / মাসিক সারাংশ</h2><div class="card" id="report"></div>
+</section>
+<section id="studio" class="pane">
+<h2>Sufiyan Insight Studio</h2><div class="card"><label>কনটেন্টের শিরোনাম<input id="contentTitle" placeholder="ভিডিওর বিষয়"></label><label>হেডলাইন<textarea id="contentHeadline" placeholder="ভিডিওর হেডলাইন"></textarea></label><label>স্ক্রিপ্ট / ক্যাপশন<textarea id="contentScript" placeholder="স্ক্রিপ্ট ও ক্যাপশন"></textarea></label><button id="saveContent" class="primary">কনটেন্ট সংরক্ষণ</button></div><div class="card"><h3>সংরক্ষিত আইডিয়া</h3><ul id="contentList"></ul></div>
+</section>
+<section id="settings" class="pane">
+<h2>ডেটা ও অ্যাপ</h2><div class="card"><p><b>Insight Hub V4.0</b> · Grow in Knowledge, Live with Purpose.</p><p class="muted">তোমার তথ্য এই ব্রাউজারের ডিভাইসেই সংরক্ষিত থাকে। নিয়মিত Backup রাখবে।</p><button id="exportData" class="primary">Backup ডাউনলোড</button><label class="filebtn">Backup Restore<input type="file" id="importData" accept="application/json"></label><button id="installBtn" class="secondary" hidden>Install Insight Hub</button><p id="installHelp" class="muted">ইনস্টল অপশন না এলে Chrome মেনু থেকে Add to Home screen চেষ্টা করো।</p><button id="clearData" class="danger">সব ডেটা মুছে ফেলো</button></div>
+<h2>দোয়া ও সূত্র</h2><div class="card muted">দোয়াগুলোর অর্থ ও সূত্র যাচাই করে ব্যবহার করবে। আমলের তালিকা ব্যক্তিগত ট্র্যাকিংয়ের জন্য; এটি কোনো ফতোয়া বা বাধ্যতামূলক বিধান নয়।</div>
+</section>
+</main><footer>Insight Hub · V4.0<br><small>Worship • Learn • Grow</small></footer>
 <script src="app.js"></script>
 </body></html>

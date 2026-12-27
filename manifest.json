@@ -1,10 +1,33 @@
 {
+  "id": "/INSIGHT-HUB/",
   "name": "Insight Hub",
   "short_name": "Insight Hub",
-  "start_url": "./",
+  "description": "Your Personal Islamic Companion — Worship, Learn & Grow Every Day.",
+  "start_url": "/INSIGHT-HUB/",
+  "scope": "/INSIGHT-HUB/",
   "display": "standalone",
-  "background_color": "#08120f",
-  "theme_color": "#0b1713",
-  "description": "Your Personal Islamic Companion",
-  "icons": []
+  "orientation": "portrait",
+  "background_color": "#071912",
+  "theme_color": "#0b241c",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
 }
