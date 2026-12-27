@@ -1,0 +1,10 @@
+{
+  "name": "Insight Hub",
+  "short_name": "Insight Hub",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#08120f",
+  "theme_color": "#0b1713",
+  "description": "Your Personal Islamic Companion",
+  "icons": []
+}
