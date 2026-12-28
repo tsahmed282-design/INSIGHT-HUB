@@ -14,3 +14,6 @@ Upload these six files to the existing `v7-premium` branch root, replacing match
 - Only the first 15 planned surahs are listed in this stage; later updates will add the remaining surahs.
 - Some Android browsers do not expose a compass sensor or require user permission. Bearing remains available when GPS works.
 - Verify on the actual phone before treating this as a final production release.
+
+
+V7.1 Qibla fix: the Qibla page now uses one button to request location and motion/orientation permission, calculate the GPS Qibla bearing, and follow device compass heading when the browser exposes a supported sensor. Devices without a usable compass show the GPS bearing with a clear limitation notice; this cannot be guaranteed on every phone/browser.

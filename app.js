@@ -62,7 +62,7 @@ function tracker(){
 let trackerMonth=today().slice(0,7), trackerDate=today();
 function renderMonthReport(){const el=$('#monthReport');if(!el)return;const month=$('#trackerMonth').value||trackerMonth;trackerMonth=month;const rows=Object.keys(data.goals).filter(d=>d.startsWith(month)).sort();let html=`<p><b>${rows.length}</b> দিনের রেকর্ড সংরক্ষিত</p><div class="table-wrap"><table class="table"><thead><tr><th>তারিখ</th><th>সম্পন্ন আমল</th><th>শতাংশ</th></tr></thead><tbody>`;for(const d of rows){const n=tasks.filter(t=>data.goals[d]?.[t]).length;html+=`<tr><td>${d}</td><td>${n}/${tasks.length}</td><td>${Math.round(n/tasks.length*100)}%</td></tr>`;}html+='</tbody></table></div>';if(!rows.length)html+='<div class="empty">এই মাসে এখনো কোনো রেকর্ড নেই।</div>';el.innerHTML=html;}
 function prayer(){return `${head('Salah & Prayer Center','আপনার শহরের নামাজের সময় ও দৈনিক নামাজ ট্র্যাকার।')}<section class="card"><div class="grid two"><div class="field"><label>শহর</label><input id="city" value="${esc(data.settings.city)}"></div><div class="field"><label>দেশ</label><input id="country" value="${esc(data.settings.country)}"></div></div><div class="field"><label>Calculation method</label><select id="method">${[['1','University of Islamic Sciences, Karachi'],['2','Islamic Society of North America'],['3','Muslim World League'],['4','Umm Al-Qura, Makkah']].map(x=>`<option value="${x[0]}" ${String(data.settings.method)===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div><button class="btn" id="getTimes">নামাজের সময় দেখুন</button><div id="times" class="list" style="margin-top:12px"></div></section><h2 class="section-title">আজকের নামাজ ট্র্যাকার</h2><section class="card"><div class="list">${['Fajr','Dhuhr','Asr','Maghrib','Isha'].map(p=>`<label class="list-row prayer-check"><span>${p}</span><input type="checkbox" data-prayer="${p}" ${(data.prayers[today()]||{})[p]?'checked':''}></label>`).join('')}</div></section>`;}
-function qibla(){return `${head('Qibla Tracker','GPS অবস্থান ও ফোনের কম্পাস সেন্সর ব্যবহার করে কিবলার দিক।')}<section class="card"><p>লোকেশন অনুমতি দিন, এরপর ফোনটি সমতলভাবে ধরে কম্পাস চালু করুন।</p><button class="btn" id="findQibla">কিবলার দিক নির্ণয়</button><button class="btn secondary" id="enableCompass" style="margin-left:8px">কম্পাস চালু করুন</button><div class="qibla-wrap"><div class="compass" id="compass"><div class="compass-n">N</div><div class="compass-needle" id="compassNeedle"></div><div class="compass-center">🕋</div></div><div id="qiblaResult" class="empty">এখনো অবস্থান নির্ণয় করা হয়নি।</div></div></section><div class="notice">কম্পাস সেন্সর না থাকলে বা অনুমতি না দিলে ডিগ্রি ও দিকনির্দেশনা দেখানো হবে; ফোনের দিক নির্ভুলভাবে অনুসরণ করা সম্ভব নাও হতে পারে।</div>`;}
+function qibla(){return `${head('Qibla Tracker','একবার চাপ দিন—লোকেশন ও কম্পাস স্বয়ংক্রিয়ভাবে চালু হবে।')}<section class="card"><p>ফোনটি সমতলভাবে রাখুন এবং লোকেশন/মোশন অনুমতি চাইলে Allow দিন।</p><button class="btn" id="startQibla">অটো কিবলা নির্ধারণ করুন</button><div class="qibla-wrap"><div class="compass" id="compass"><div class="compass-n">N</div><div class="compass-needle" id="compassNeedle"></div><div class="compass-center">🕋</div></div><div id="qiblaResult" class="empty">বোতামে চাপ দিলে আপনার অবস্থান অনুযায়ী কিবলার দিক নির্ণয় হবে।</div></div></section><div class="notice">সঠিকভাবে ফোনের দিকে নির্দেশ করতে ডিভাইসে কম্পাস সেন্সর ও ব্রাউজারের অনুমতি প্রয়োজন। সেন্সর না থাকলে শুধু GPS-ভিত্তিক কিবলার বিয়ারিং দেখাবে।</div>`;}
 function calendar(){const now=new Date(),h=hijriArabic(now);return `${head('Islamic Calendar','বাংলাদেশের স্থানীয় তারিখ অনুযায়ী হিজরি তারিখ।')}<section class="card"><div class="eyebrow">TODAY • HIJRI DATE</div><h2 style="font-size:27px" dir="rtl">${esc(h)}</h2><p class="muted">Gregorian: ${now.toLocaleDateString('bn-BD',{timeZone:'Asia/Dhaka',dateStyle:'full'})}</p></section><div class="notice">হিজরি তারিখ Umm al-Qura ক্যালেন্ডার অনুযায়ী দেখানো হয়। বাংলাদেশের স্থানীয় চাঁদ দেখার ঘোষণায় এক দিনের পার্থক্য হতে পারে।</div>`;}
 function zakat(){return `${head('Zakat Calculator','প্রাথমিক হিসাবের সহায়ক। জটিল সম্পদের ক্ষেত্রে আলেমের পরামর্শ নিন।')}<section class="card"><div class="field"><label>যোগ্য সম্পদ (BDT)</label><input type="number" id="assets" min="0" value="0"></div><div class="field"><label>তাৎক্ষণিক পরিশোধযোগ্য দায় (BDT)</label><input type="number" id="debts" min="0" value="0"></div><div class="field"><label>নিসাব সীমা (BDT)</label><input type="number" id="nisab" min="0" value="0"></div><button class="btn" id="calcZakat">হিসাব করুন</button><div id="zakatResult" class="notice">হিসাবের ফল এখানে দেখা যাবে।</div></section>`;}
 function notesPage(kind){const title=kind==='studio'?'Insight Studio':'Personal Life',list=data.notes.filter(n=>n.kind===kind);return `${head(title,'ব্যক্তিগত লেখা ও কনটেন্ট সংরক্ষণ।')}<section class="card"><div class="field"><label>শিরোনাম</label><input id="noteTitle" placeholder="শিরোনাম লিখুন"></div><div class="field"><label>বিস্তারিত</label><textarea id="noteBody" placeholder="এখানে লিখুন..."></textarea></div><button class="btn" id="saveNote">সংরক্ষণ</button></section><h2 class="section-title">সংরক্ষিত লেখা</h2><div class="list">${list.map(n=>`<article class="card"><b>${esc(n.title)}</b><p>${esc(n.body)}</p><button class="btn danger" data-delete-note="${n.id}">মুছুন</button></article>`).join('')||'<div class="empty">এখনো কিছু সংরক্ষণ করা হয়নি।</div>'}</div>`;}
@@ -80,7 +80,7 @@ function bindPage(){
   document.querySelectorAll('[data-goal]').forEach(c=>c.onchange=()=>{data.goals[trackerDate]??={};data.goals[trackerDate][c.dataset.goal]=c.checked;save();updateTrackerProgress();renderMonthReport();});
   $('#trackerMonth').onchange=renderMonthReport;renderMonthReport();
  }
- if(currentPage==='qibla'){$('#findQibla').onclick=findQibla;$('#enableCompass').onclick=enableCompass;}
+ if(currentPage==='qibla'){$('#startQibla').onclick=startQibla;}
  if(currentPage==='calendar'){}
  if(currentPage==='zakat')$('#calcZakat').onclick=()=>{const a=Number($('#assets').value)||0,d=Number($('#debts').value)||0,n=Number($('#nisab').value)||0,net=Math.max(0,a-d);$('#zakatResult').textContent=net<n?'আপনার দেওয়া নিসাবের নিচে।':`প্রাথমিক ২.৫% হিসাব: ৳${(net*.025).toLocaleString('en-BD',{maximumFractionDigits:2})}`;};
  if(['personal','studio'].includes(currentPage)){$('#saveNote').onclick=()=>{const title=$('#noteTitle').value.trim(),body=$('#noteBody').value.trim();if(!title&&!body)return toast('লেখা যোগ করুন');data.notes.unshift({id:Date.now(),kind:currentPage,title,body});save();renderPage();toast('সংরক্ষণ হয়েছে');};document.querySelectorAll('[data-delete-note]').forEach(b=>b.onclick=()=>{data.notes=data.notes.filter(n=>String(n.id)!==b.dataset.deleteNote);save();renderPage();});}
@@ -90,18 +90,71 @@ function renderTrackerDate(){const rec=data.goals[trackerDate]||{};document.quer
 function updateTrackerProgress(){const all=[...document.querySelectorAll('[data-goal]')],n=all.filter(x=>x.checked).length;$('#goalProgress').style.width=(n/all.length*100)+'%';$('#goalText').textContent=`${n}/${all.length} completed`;}
 async function getPrayerTimes(){const city=$('#city').value.trim(),country=$('#country').value.trim(),method=$('#method').value;if(!city||!country)return toast('শহর ও দেশ লিখুন');data.settings={...data.settings,city,country,method:Number(method)};save();$('#times').innerHTML='<div class="empty">লোড হচ্ছে…</div>';try{const d=new Date(),url=`https://api.aladhan.com/v1/timingsByCity/${d.getDate()}-${d.getMonth()+1}-${d.getFullYear()}?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=${method}`,r=await fetch(url),j=await r.json();if(j.code!==200)throw Error();$('#times').innerHTML=['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'].map(k=>`<div class="list-row"><b>${k}</b><strong>${esc(j.data.timings[k])}</strong></div>`).join('');}catch(e){$('#times').innerHTML='<div class="notice">সময় পাওয়া যায়নি। শহর, দেশ ও ইন্টারনেট সংযোগ পরীক্ষা করুন।</div>';}}
 function bearingTo(lat,lon){const kLat=21.4225,kLon=39.8262,rad=x=>x*Math.PI/180,y=Math.sin(rad(kLon-lon)),x=Math.cos(rad(lat))*Math.tan(rad(kLat))-Math.sin(rad(lat))*Math.cos(rad(kLon-lon));return (Math.atan2(y,x)*180/Math.PI+360)%360;}
-function findQibla(){const out=$('#qiblaResult');if(!navigator.geolocation){out.textContent='এই ব্রাউজারে লোকেশন সাপোর্ট নেই।';return;}out.textContent='আপনার অবস্থান নেওয়া হচ্ছে…';navigator.geolocation.getCurrentPosition(pos=>{qiblaBearing=bearingTo(pos.coords.latitude,pos.coords.longitude);out.innerHTML=`<h2 style="font-size:34px;color:var(--green)">${qiblaBearing.toFixed(1)}°</h2><p>উত্তর দিক থেকে clockwise bearing</p><small class="muted">GPS accuracy: ±${Math.round(pos.coords.accuracy)} m</small><p id="relativeDirection">কম্পাস চালু করলে ফোন ঘোরানোর সঙ্গে নির্দেশক ঘুরবে।</p>`;updateNeedle(0);},err=>{out.textContent=err.code===1?'লোকেশন অনুমতি পাওয়া যায়নি। Browser settings থেকে অনুমতি দিন.':'লোকেশন পাওয়া যায়নি। GPS চালু করে আবার চেষ্টা করুন.';},{enableHighAccuracy:true,timeout:15000,maximumAge:60000});}
-function updateNeedle(heading){if(qiblaBearing===null)return;const rel=(qiblaBearing-heading+360)%360;const needle=$('#compassNeedle');if(needle)needle.style.transform=`rotate(${rel}deg)`;const txt=$('#relativeDirection');if(txt)txt.textContent=`ফোনের সামনের দিক থেকে কিবলা: ${rel.toFixed(0)}°`;}
-async function enableCompass(){
- if(qiblaBearing===null){toast('আগে কিবলার দিক নির্ণয় করুন');return;}
+async function startQibla(){
+ const out=$('#qiblaResult'),btn=$('#startQibla');
+ if(!navigator.geolocation){out.textContent='এই ব্রাউজারে লোকেশন সাপোর্ট নেই।';return;}
+ btn.disabled=true;btn.textContent='কিবলার দিক নির্ণয় হচ্ছে…';
+ out.textContent='লোকেশন ও কম্পাস অনুমতি নেওয়া হচ্ছে…';
+ qiblaBearing=null;
+ if(compassHandler){
+  window.removeEventListener('deviceorientationabsolute',compassHandler,true);
+  window.removeEventListener('deviceorientation',compassHandler,true);
+  compassHandler=null;
+ }
+ let sensorSeen=false;
+ let permissionPromise=Promise.resolve('granted');
  try{
-  if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){const p=await DeviceOrientationEvent.requestPermission();if(p!=='granted')throw Error('permission');}
-  if(!('DeviceOrientationEvent'in window))throw Error('unsupported');
-  if(compassHandler)window.removeEventListener('deviceorientationabsolute',compassHandler);
-  compassHandler=e=>{let h=null;if(typeof e.webkitCompassHeading==='number')h=e.webkitCompassHeading;else if(typeof e.alpha==='number'&&e.absolute)h=(360-e.alpha)%360;if(h!==null)updateNeedle(h);};
-  const eventName=('ondeviceorientationabsolute'in window)?'deviceorientationabsolute':'deviceorientation';
-  window.addEventListener(eventName,compassHandler,true);toast('কম্পাস সেন্সর চালু করার অনুরোধ পাঠানো হয়েছে।');
- }catch(e){toast('এই ফোন/ব্রাউজারে কম্পাস সেন্সর পাওয়া যায়নি বা অনুমতি মেলেনি। ডিগ্রি দেখে দিক নির্ণয় করুন।');}
+  if(typeof DeviceOrientationEvent!=='undefined' &&
+     typeof DeviceOrientationEvent.requestPermission==='function'){
+   permissionPromise=DeviceOrientationEvent.requestPermission();
+  }
+ }catch(e){permissionPromise=Promise.reject(e);}
+ try{
+  const permission=await permissionPromise;
+  if(permission!=='granted')throw Error('motion-permission');
+  if(typeof DeviceOrientationEvent!=='undefined'){
+   compassHandler=e=>{
+    let heading=null;
+    if(typeof e.webkitCompassHeading==='number'){
+     heading=e.webkitCompassHeading;
+    }else if(typeof e.alpha==='number' && e.absolute===true){
+     heading=(360-e.alpha)%360;
+    }
+    if(heading!==null && Number.isFinite(heading)){
+     sensorSeen=true;
+     updateNeedle(heading);
+    }
+   };
+   window.addEventListener('deviceorientationabsolute',compassHandler,true);
+   window.addEventListener('deviceorientation',compassHandler,true);
+  }
+ }catch(e){
+  out.innerHTML='কম্পাসের অনুমতি পাওয়া যায়নি। GPS বিয়ারিং দেখানো হবে; ফোন ঘোরালে নির্দেশক নাও ঘুরতে পারে।';
+ }
+ navigator.geolocation.getCurrentPosition(pos=>{
+  qiblaBearing=bearingTo(pos.coords.latitude,pos.coords.longitude);
+  const bearingText=`<h2 style="font-size:34px;color:var(--green)">${qiblaBearing.toFixed(1)}°</h2><p>উত্তর দিক থেকে কিবলার দিক (clockwise)</p><small class="muted">GPS accuracy: ±${Math.round(pos.coords.accuracy)} m</small><p id="relativeDirection">কম্পাস সেন্সরের সংকেতের অপেক্ষায়…</p>`;
+  out.innerHTML=bearingText;
+  updateNeedle(0);
+  setTimeout(()=>{
+   if(qiblaBearing!==null && !sensorSeen){
+    const msg=$('#relativeDirection');
+    if(msg)msg.textContent='এই ডিভাইস/ব্রাউজার থেকে কম্পাসের তথ্য পাওয়া যায়নি। উপরের ডিগ্রি GPS-ভিত্তিক কিবলার দিক; ফোন ঘোরানোর সঙ্গে নির্দেশক নাও ঘুরতে পারে।';
+   }
+  },4500);
+  btn.disabled=false;btn.textContent='আবার কিবলা নির্ণয় করুন';
+ },err=>{
+  out.textContent=err.code===1?'লোকেশন অনুমতি দেওয়া হয়নি। Browser settings থেকে Location Allow করে আবার চেষ্টা করুন।':'লোকেশন পাওয়া যায়নি। ফোনের Location/GPS চালু করে আবার চেষ্টা করুন।';
+  btn.disabled=false;btn.textContent='আবার চেষ্টা করুন';
+ },{enableHighAccuracy:true,timeout:20000,maximumAge:0});
+}
+function updateNeedle(heading){
+ if(qiblaBearing===null)return;
+ const rel=(qiblaBearing-heading+360)%360;
+ const needle=$('#compassNeedle');
+ if(needle)needle.style.transform=`rotate(${rel}deg)`;
+ const txt=$('#relativeDirection');
+ if(txt)txt.textContent=`ফোনের সামনের দিক থেকে কিবলা: ${rel.toFixed(0)}°`;
 }
 function setTheme(theme){data.settings.theme=theme;save();document.documentElement.dataset.theme=theme;$('#themeBtn').textContent=theme==='dark'?'☀':'☾';const s=$('#themeSelect');if(s)s.value=theme;}
 function backup(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='insight-hub-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
