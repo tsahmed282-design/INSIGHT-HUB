@@ -242,6 +242,18 @@ function directionName(deg){const names=['উত্তর','উত্তর-উ�
 function updateNeedle(heading){
  if(qiblaBearing===null||!Number.isFinite(heading))return;
  const h=((heading%360)+360)%360,rel=(qiblaBearing-h+360)%360;
+ const compass=$('#compass');
+ if(compass)compass.style.setProperty('--heading',h+'deg');
+ const needle=$('#compassNeedle');
+ if(needle){needle.style.transform=`rotate(${rel}deg)`;needle.style.opacity='1';}
+ const phone=$('#phoneHeading');if(phone)phone.textContent=directionName(h)+' • '+h.toFixed(0)+'°';
+ const txt=$('#relativeDirection');
+ if(txt)txt.textContent=`${directionName(rel)} • ${rel.toFixed(0)}°`;
+ const label=$('#bearingCompassName');if(label)label.textContent=`কাবার দিক: ${directionName(qiblaBearing)}`;
+ const status=$('#qiblaStatus');if(status)status.textContent='● GPS ও লাইভ কম্পাস সক্রিয়';
+}
+ if(qiblaBearing===null||!Number.isFinite(heading))return;
+ const h=((heading%360)+360)%360,rel=(qiblaBearing-h+360)%360;
  const needle=$('#compassNeedle');
  if(needle){needle.style.transform=`rotate(${rel}deg)`;needle.style.opacity='1';}
  const phone=$('#phoneHeading');if(phone)phone.textContent=directionName(h)+' • '+h.toFixed(0)+'°';
