@@ -82,7 +82,7 @@ const marks=dirs.map((d,i)=>`<span class="qibla-mark ${i%4===0?'major':''}" styl
  .qibla-status{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:30px;background:var(--surface2);color:var(--green);font-size:12px;font-weight:700;margin:8px auto 18px}
  .qibla-dial{width:min(82vw,340px);aspect-ratio:1;position:relative;margin:8px auto 22px;border-radius:50%;background:radial-gradient(circle at center,var(--surface) 0 49%,transparent 50%),conic-gradient(from 0deg,var(--surface2),var(--surface),var(--surface2));border:2px solid var(--gold);box-shadow:inset 0 0 0 9px var(--surface),inset 0 0 0 11px var(--line),0 12px 34px rgba(0,0,0,.12)}
  .qibla-dial:before{content:"";position:absolute;inset:17%;border:1px dashed var(--line);border-radius:50%}
- .qibla-mark{position:absolute;inset:0;display:block;transform:rotate(var(--angle));font-size:9px;font-weight:700;color:var(--muted);pointer-events:none}
+ .qibla-mark{position:absolute;inset:0;display:block;transform:rotate(calc(var(--angle) - var(--heading, 0deg)));font-size:9px;font-weight:700;color:var(--muted);pointer-events:none}
  .qibla-mark:before{content:"";position:absolute;top:5%;left:calc(50% - 1px);width:2px;height:8px;background:var(--line);border-radius:2px}
  .qibla-mark.major:before{height:13px;width:3px;background:var(--gold)}.qibla-mark i{position:absolute;top:6%;left:50%;display:block;white-space:nowrap;font-style:normal;transform:translateX(-50%) rotate(calc(-1 * var(--angle)));}
  .qibla-mark.major{color:var(--green)}
