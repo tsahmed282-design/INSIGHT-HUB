@@ -1,7 +1,7 @@
 'use strict';
 
 // New cache version forces the updated app shell to be downloaded.
-const CACHE_NAME = insight-hub-v7-5-compass-labels
+const CACHE_NAME = insight-hub-v7-6-compass-fix
 const APP_SHELL = ['./', './index.html', './style.css', './app.js', './manifest.json'];
 
 self.addEventListener('install', event => {
