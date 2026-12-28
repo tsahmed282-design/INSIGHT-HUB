@@ -84,7 +84,7 @@ const marks=dirs.map((d,i)=>`<span class="qibla-mark ${i%4===0?'major':''}" styl
  .qibla-dial:before{content:"";position:absolute;inset:17%;border:1px dashed var(--line);border-radius:50%}
  .qibla-mark{position:absolute;inset:0;display:block;transform:rotate(var(--angle));font-size:9px;font-weight:700;color:var(--muted);pointer-events:none}
  .qibla-mark:before{content:"";position:absolute;top:5%;left:calc(50% - 1px);width:2px;height:8px;background:var(--line);border-radius:2px}
- .qibla-mark.major:before{height:13px;width:3px;background:var(--gold)}
+ .qibla-mark.major:before{height:13px;width:3px;background:var(--gold)}.qibla-mark i{position:absolute;top:6%;left:50%;display:block;white-space:nowrap;font-style:normal;transform:translateX(-50%) rotate(calc(-1 * var(--angle)));}
  .qibla-mark.major{color:var(--green)}
  .qibla-mark:nth-child(1){color:var(--danger)}
  .qibla-pointer{position:absolute;z-index:3;left:50%;top:50%;width:0;height:0;transform-origin:50% 0;transform:rotate(0deg)}
