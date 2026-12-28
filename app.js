@@ -252,16 +252,7 @@ function updateNeedle(heading){
  const label=$('#bearingCompassName');if(label)label.textContent=`কাবার দিক: ${directionName(qiblaBearing)}`;
  const status=$('#qiblaStatus');if(status)status.textContent='● GPS ও লাইভ কম্পাস সক্রিয়';
 }
- if(qiblaBearing===null||!Number.isFinite(heading))return;
- const h=((heading%360)+360)%360,rel=(qiblaBearing-h+360)%360;
- const needle=$('#compassNeedle');
- if(needle){needle.style.transform=`rotate(${rel}deg)`;needle.style.opacity='1';}
- const phone=$('#phoneHeading');if(phone)phone.textContent=directionName(h)+' • '+h.toFixed(0)+'°';
- const txt=$('#relativeDirection');
- if(txt)txt.textContent=`${directionName(rel)} • ${rel.toFixed(0)}°`;
- const label=$('#bearingCompassName');if(label)label.textContent=`কাবার দিক: ${directionName(qiblaBearing)}`;
- const status=$('#qiblaStatus');if(status)status.textContent='● GPS ও লাইভ কম্পাস সক্রিয়';
-}
+ 
 function setTheme(theme){data.settings.theme=theme;save();document.documentElement.dataset.theme=theme;$('#themeBtn').textContent=theme==='dark'?'☀':'☾';const s=$('#themeSelect');if(s)s.value=theme;}
 function backup(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='insight-hub-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
 function restore(e){const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{const p=JSON.parse(reader.result);if(!p||typeof p!=='object')throw Error();data={...clone(defaults),...p,settings:{...defaults.settings,...(p.settings||{})}};save();renderPage();toast('Backup restore হয়েছে');}catch(err){toast('সঠিক backup JSON নয়');}};reader.readAsText(f);}
